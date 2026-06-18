@@ -23,9 +23,15 @@ from src.utils import (
 )
 
 # ── Page config ────────────────────────────────────────────────────────────────
+# st.set_page_config(
+#     page_title="HR Analytics | Palo Alto Networks",
+#     page_icon="📊",
+#     layout="wide",
+#     initial_sidebar_state="expanded",
+# )
 st.set_page_config(
-    page_title="HR Analytics | Palo Alto Networks",
-    page_icon="🔒",
+    page_title="📊 Overview",
+    page_icon="📊",
     layout="wide",
     initial_sidebar_state="expanded",
 )

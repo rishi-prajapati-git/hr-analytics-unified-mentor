@@ -187,9 +187,10 @@ html, body, [class*="css"] {
 .insight-card .ic-body  { font-size:0.84rem; color:#4A5568; line-height:1.65; margin:0; }
 
 /* ── Alert banners ── */
-.alert-critical { background:#FFF5F5; border:1px solid #FEB2B2; border-left:5px solid #E63946; padding:14px 18px; border-radius:10px; margin-bottom:10px; }
-.alert-warning  { background:#FFFBEB; border:1px solid #FCD34D; border-left:5px solid #F4A261; padding:14px 18px; border-radius:10px; margin-bottom:10px; }
-.alert-success  { background:#F0FFF4; border:1px solid #9AE6B4; border-left:5px solid #00A878; padding:14px 18px; border-radius:10px; margin-bottom:10px; }
+
+.alert-critical { background:#FFF5F5; border:1px solid #FEB2B2; border-left:5px solid #E63946; padding:14px 18px; border-radius:10px; margin-bottom:10px; color:#1A202C !important; }
+.alert-warning  { background:#FFFBEB; border:1px solid #FCD34D; border-left:5px solid #F4A261; padding:14px 18px; border-radius:10px; margin-bottom:10px; color:#1A202C !important; }
+.alert-success  { background:#F0FFF4; border:1px solid #9AE6B4; border-left:5px solid #00A878; padding:14px 18px; border-radius:10px; margin-bottom:10px; color:#1A202C !important; }
 
 /* ── Cluster badge ── */
 .cl-badge { display:inline-block; padding:3px 11px; border-radius:20px; font-size:0.75rem; font-weight:600; color:white; }

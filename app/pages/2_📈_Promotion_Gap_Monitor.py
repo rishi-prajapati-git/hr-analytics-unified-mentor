@@ -260,9 +260,14 @@ divider()
 # ── Insights ──────────────────────────────────────────────────────────────────
 section("💡 Key Findings")
 
-top_dept  = fdf.groupby("Department")["promotion_gap_ratio"].mean().idxmax()
-top_role  = fdf.groupby("JobRole")["promotion_gap_ratio"].mean().idxmax()
-top_level = str(fdf.groupby("JobLevel")["role_stagnation_index"].mean().idxmax())
+_dept_grp = fdf.groupby("Department")["promotion_gap_ratio"].mean()
+top_dept  = _dept_grp.idxmax() if len(_dept_grp) > 0 else "N/A"
+
+_role_grp = fdf.groupby("JobRole")["promotion_gap_ratio"].mean()
+top_role  = _role_grp.idxmax() if len(_role_grp) > 0 else "N/A"
+
+_level_grp = fdf.groupby("JobLevel")["role_stagnation_index"].mean()
+top_level  = str(_level_grp.idxmax()) if len(_level_grp) > 0 else "N/A"
 
 ia, ib, ic = st.columns(3)
 with ia:

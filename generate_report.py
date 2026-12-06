@@ -349,14 +349,17 @@ def build():
     story.append(h2("Files Changed at a Glance"))
     file_summary = [
         ["File Path", "Status", "Lines (After)", "Key Additions"],
-        ["run_pipeline.py",              "🆕 NEW",      "~120", "End-to-end ML pipeline"],
-        ["src/utils.py",                 "🆕 NEW",      "~220", "Shared design system & utilities"],
-        ["app/main.py",                  "✏️ REPLACED", "~170", "Professional executive overview"],
-        ["app/pages/1_📊_Cluster_Analysis.py",    "🆕 NEW", "~190", "K-Means deep dive & radar chart"],
-        ["app/pages/2_📈_Promotion_Gap_Monitor.py","🆕 NEW", "~200", "Gap heatmaps, violin, scatter"],
-        ["app/pages/3_🛡️_Retention_Panel.py",     "🆕 NEW", "~200", "Funnel chart & priority matrix"],
-        ["app/pages/4_👔_Managerial_Insights.py", "🆕 NEW", "~210", "Correlation heatmap & scorecard"],
-        ["requirements.txt",             "🆕 NEW",      "7",   "Pinned dependency list"],
+        ["run_pipeline.py",                        "UPDATED", "~260", "Unified 5-stage K-Means + RF ML pipeline"],
+        ["src/icons.py",                           "NEW",     "~75",  "Custom SVG logo & sidebar icon library"],
+        ["src/utils.py",                           "UPDATED", "~390", "Brand CSS, st.logo, sidebar widgets & loaders"],
+        ["app/main.py",                            "UPDATED", "~390", "Overview, Problem Statement & Retention ROI tabs"],
+        ["app/pages/1_Cluster_Analysis.py",        "UPDATED", "~300", "PCA 2D projection & centroid-verified clusters"],
+        ["app/pages/2_Promotion_Gap_Monitor.py",   "UPDATED", "~310", "Gap heatmaps, violin & ML risk register"],
+        ["app/pages/3_Retention_Panel.py",         "UPDATED", "~360", "Funnel, custom priority weights & ML breakdown"],
+        ["app/pages/4_Managerial_Insights.py",     "UPDATED", "~350", "Correlation heatmap & department scorecard"],
+        ["app/pages/5_ML_Prediction.py",           "NEW",     "~430", "Live RF predictor, What-If simulator & watchlist"],
+        ["tests/test_pipeline_and_models.py",      "NEW",     "~120", "Automated pytest verification suite"],
+        ["requirements.txt",                       "UPDATED", "13",   "Complete dependency manifest"],
     ]
     fs_tbl = Table(file_summary, colWidths=[6.5*cm, 2.8*cm, 2.2*cm, 5.5*cm], repeatRows=1)
     fs_tbl.setStyle(TableStyle([

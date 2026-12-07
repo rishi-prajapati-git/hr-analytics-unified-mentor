@@ -1,285 +1,200 @@
-# 🔒 Career Progression & Promotion Gap Analysis
-### Retention Optimization Dashboard · Palo Alto Networks · Unified Mentor Internship · 2026
-
 <div align="center">
 
+<img src="assets/pan_hr_logo.svg" alt="PAN HR Analytics Logo" width="340"/>
+
+# Career Progression & Promotion Gap Analysis
+### Retention Optimization & Attrition AI Dashboard · Palo Alto Networks · Unified Mentor Internship · 2026
+
 ![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Streamlit](https://img.shields.io/badge/Streamlit-1.32+-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-1.38+-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
 ![Plotly](https://img.shields.io/badge/Plotly-5.18+-3F4F75?style=for-the-badge&logo=plotly&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.3+-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white)
 ![pandas](https://img.shields.io/badge/pandas-2.0+-150458?style=for-the-badge&logo=pandas&logoColor=white)
 
-**A production-grade HR Analytics dashboard that identifies career stagnation patterns and retention opportunities using unsupervised machine learning.**
+**A production-grade HR Analytics platform combining Unsupervised Career Segmentation (K-Means + PCA) and Supervised Attrition Prediction (Random Forest) to identify promotion stagnation and actionable retention opportunities.**
 
-[🚀 Live Dashboard](#-how-to-run) · [📊 Key Findings](#-key-findings) · [🏗️ Architecture](#-architecture) · [📖 Research Paper](#-research-paper)
+[How to Run](#-how-to-run) · [Key Findings](#-key-findings) · [Architecture](#-architecture) · [Dashboard Pages](#-dashboard-pages) · [Roadmap](TODO.md)
 
 </div>
 
 ---
 
-## 📌 Project Overview
+## Project Overview
 
-Traditional attrition prediction models answer **"WHO might leave."**  
-This project answers **"WHY employees eventually disengage"** — by uncovering promotion gaps and career stagnation patterns before disengagement occurs.
+Traditional attrition models answer only **"WHO might leave."**  
+This platform answers **"WHY employees eventually disengage"** — uncovering promotion delays, role immobility, manager instability, and training gaps **before** resignation occurs, paired with a live **Random Forest Attrition & What-If Simulator**.
 
-> **Business Value:** We identified **172 high-priority retention opportunities** among 1,470 employees — employees who are currently retained, still engaged, but structurally stagnant. Proactive intervention on this cohort can prevent significant turnover costs.
-
----
-
-## 🎯 Problem Statement
-
-Palo Alto Networks lacked:
-
-| Gap | Business Impact |
-|-----|----------------|
-| No data-driven view of career progression | Promotions given reactively, not strategically |
-| No identification of promotion-stalled employees | High-value employees leave unnoticed |
-| No early signals before disengagement | HR acts only after resignation — too late |
-| Generic retention strategies | One-size-fits-all approach is ineffective |
+> **Business Impact:** Among **1,470** employees, the platform flags **259** high-stagnation profiles, pinpoints **172 high-priority retention opportunities** (currently retained, satisfied `>= 2/4`, yet career-stalled), and identifies **174 ML High-Risk** attrition candidates (`prob > 60%`).
 
 ---
 
-## 📊 Key Findings
+## Problem Statement
+
+| Organisational Gap | Business Impact |
+|--------------------|-----------------|
+| No data-driven view of career progression | Promotions granted reactively instead of strategically |
+| No detection of promotion-stalled talent | High-value contributors disengage unnoticed |
+| Lack of early warning signals pre-attrition | HR intervenes only after resignation letters arrive |
+| Generic one-size-fits-all retention plans | Wasted L&D spend and unaddressed department hotspots |
+
+---
+
+## Key Findings
 
 | Metric | Value | Insight |
 |--------|-------|---------|
-| **Total Employees Analysed** | 1,470 | Full workforce dataset |
-| **Overall Attrition Rate** | 16.1% (237 employees) | 1 in 6 employees left |
-| **High Stagnation Risk** | 259 employees (17.6%) | Immediate HR attention needed |
-| **Retention Opportunities** | **172 employees** | Can still be saved — act now |
-| **Employees Needing Training** | 341 | Structured upskilling required |
-| **Highest Attrition Cluster** | Stable Long-Term (33.2%) | Long tenure ≠ loyalty without growth |
-| **Highest Risk Department** | Sales (20.6%) | Priority department for HR |
-| **Avg Promotion Gap** | 2.2 years | Across all employees |
+| **Total Employees Analysed** | 1,470 | IBM HR Workforce Dataset (0 missing values) |
+| **Overall Attrition Rate** | 16.1% (237) | 1 in 6 employees exited |
+| **High Stagnation Risk** | 259 (17.6%) | Both promotion gap & role stagnation `>= 0.50` |
+| **Retention Opportunities** | **172** | Retained & satisfied (`>= 2/4`), yet promotion-stalled |
+| **Employees Needing Training** | 341 | Bottom-quartile training intensity with `> 3 yrs` tenure |
+| **ML High Attrition Risk** | 174 | Random Forest predicted attrition probability `> 60%` |
+| **Highest-Attrition Cluster** | Early-Career Explorers (33.2%) | New hires (`< 1 yr` tenure) face acute onboarding churn |
+| **Highest-Risk Department** | Sales (20.6%) | Primary department for targeted retention sprints |
+| **Random Forest 5-Fold CV AUC** | **0.798 ± 0.023** | Test Accuracy `83.3%` · Test ROC-AUC `0.773` |
 
 ---
 
-## 🏗️ Architecture
+## Architecture
 
 ```
-hr-analytics-pan/
+hr-analytics-unified-mentor/
+│
+├── assets/
+│   ├── pan_hr_logo.svg                              # Brand shield vector logo
+│   ├── pan_hr_logo_compact.svg                      # Compact emblem
+│   ├── pan_hr_logo.png                              # Streamlit st.logo() banner
+│   └── favicon.png                                  # Browser tab icon
 │
 ├── data/
 │   ├── raw/
-│   │   └── WA_Fn-UseC_-HR-Employee-Attrition.csv   # IBM HR dataset (1,470 records)
+│   │   └── WA_Fn-UseC_-HR-Employee-Attrition.csv    # IBM HR dataset (1,470 records)
 │   └── processed/
-│       ├── hr_features_engineered.csv               # +4 derived metrics
-│       ├── hr_clustered.csv                         # +cluster assignments
-│       └── hr_final_scored.csv                      # +gap scores + retention flags
+│       ├── hr_features_engineered.csv               # +6 derived career health metrics
+│       ├── hr_clustered.csv                         # +PCA 2D & K-Means (K=5) clusters
+│       └── hr_final_scored.csv                      # +Gap scores, flags & ML risk scores
 │
 ├── notebooks/
-│   ├── 01_EDA.ipynb                                 # Exploratory Data Analysis (9 charts)
-│   ├── 02_feature_engineering.ipynb                 # 4 custom career health metrics
-│   ├── 03_clustering.ipynb                          # K-Means + Hierarchical validation
-│   └── 04_scoring_labeling.ipynb                    # Gap scoring + retention flags
+│   ├── 01_EDA.ipynb                                 # Exploratory Data Analysis
+│   ├── 02_feature_engineering.ipynb                 # Career health ratio engineering
+│   ├── 03_clustering.ipynb                          # K-Means, Elbow, Silhouette, Dendrogram
+│   ├── 04_scoring_labeling.ipynb                    # Gap scoring & retention flags
+│   └── 05_ml_prediction.ipynb                       # Random Forest classifier & CV validation
 │
 ├── app/
-│   ├── main.py                                      # Executive Overview (Home)
+│   ├── main.py                                      # Executive Overview, PS & ROI Simulator
 │   └── pages/
-│       ├── 1_Cluster_Analysis.py                    # K-Means deep dive
-│       ├── 2_Promotion_Gap_Monitor.py               # Stagnation analysis
-│       ├── 3_Retention_Panel.py                     # At-risk employees + actions
-│       └── 4_Managerial_Insights.py                 # Leadership & org analysis
+│       ├── 1_🔵_Cluster_Analysis.py                 # K-Means deep dive & PCA 2D projection
+│       ├── 2_📈_Promotion_Gap_Monitor.py            # Dept x Level heatmaps & risk register
+│       ├── 3_🛡️_Retention_Panel.py                  # Retention funnel & customizable priority queue
+│       ├── 4_👔_Managerial_Insights.py              # Manager stability, pay equity & correlations
+│       └── 5_🤖_ML_Prediction.py                    # Live RF predictor, What-If simulator & watchlist
 │
 ├── src/
-│   ├── utils.py                                     # Shared design system + utilities
-│   ├── kmeans_model.pkl                             # Serialised K-Means (K=5)
-│   ├── scaler.pkl                                   # Fitted StandardScaler
-│   └── pca_model.pkl                                # Fitted PCA (2 components)
+│   ├── icons.py                                     # Inline SVG logo & sidebar icon library
+│   ├── utils.py                                     # Brand theme, st.logo(), sidebar widgets & loaders
+│   ├── scaler.pkl                                   # Fitted StandardScaler (9 features)
+│   ├── pca_model.pkl                                # Fitted PCA (2 components)
+│   ├── kmeans_model.pkl                             # Fitted K-Means (K=5)
+│   ├── rf_attrition_model.pkl                       # Trained Random Forest (26 features)
+│   ├── rf_feature_names.pkl                         # Ordered RF feature schema
+│   ├── rf_encoders.pkl                              # Fitted LabelEncoders for categorical inputs
+│   └── rf_metrics.pkl                               # Saved CV/Test evaluation metrics & ROC curve
 │
 ├── reports/
-│   └── figures/                                     # 16 saved EDA + ML charts
+│   └── figures/                                     # Saved static EDA & ML validation charts
 │
-├── run_pipeline.py                                  # One-command end-to-end pipeline
-├── requirements.txt                                 # Pinned dependencies
+├── tests/
+│   └── test_pipeline_and_models.py                  # Automated pytest verification suite
+│
+├── run_pipeline.py                                  # One-command 5-stage end-to-end ML pipeline
+├── generate_report.py                               # PDF project report generator
+├── requirements.txt                                 # Pinned Python dependencies
+├── TODO.md                                          # Completed milestones & future roadmap
 └── README.md
 ```
 
 ---
 
-## 🔬 Methodology
+## Methodology
 
-### Step 1 — Exploratory Data Analysis
-Analysed the raw dataset across 9 key visualisations covering attrition distribution, age demographics, department-level patterns, overtime impact, and promotion gap distribution.
-
-**Key EDA Insight:** A significant number of employees had not received a promotion for 5–10+ years, confirming promotion stagnation as a systemic problem.
-
-### Step 2 — Feature Engineering
-Created 4 derived career health metrics from existing columns:
+### 1. Career Health Feature Engineering
+Created derived ratios with `+1` denominator smoothing to prevent division-by-zero for new hires:
 
 | Feature | Formula | Interpretation |
 |---------|---------|----------------|
-| `promotion_gap_ratio` | `YearsSinceLastPromotion / (YearsAtCompany + 1)` | Proportion of tenure spent without promotion |
-| `role_stagnation_index` | `YearsInCurrentRole / (YearsAtCompany + 1)` | Proportion of tenure in the same designation |
-| `training_intensity_score` | `TrainingTimesLastYear / (YearsAtCompany + 1)` | Training investment relative to tenure |
-| `manager_stability` | `YearsWithCurrManager / (YearsAtCompany + 1)` | Career support continuity |
+| `promotion_gap_ratio` | `YearsSinceLastPromotion / (YearsAtCompany + 1)` | Fraction of tenure without promotion |
+| `role_stagnation_index` | `YearsInCurrentRole / (YearsAtCompany + 1)` | Fraction of tenure in the same role |
+| `training_intensity_score` | `TrainingTimesLastYear / (YearsAtCompany + 1)` | Annual upskilling normalized by tenure |
+| `manager_stability` | `YearsWithCurrManager / (YearsAtCompany + 1)` | Leadership continuity & sponsorship |
+| `income_per_year_tenure` | `MonthlyIncome / (YearsAtCompany + 1)` | Compensation velocity |
+| `satisfaction_composite` | Mean of 4 satisfaction/WLB dimensions | Overall employee sentiment index |
 
-> `+1` added to all denominators to prevent division-by-zero for new employees.
+### 2. K-Means Workforce Segmentation (`K=5`, Silhouette = `0.2045`)
 
-### Step 3 — Preprocessing
-- Applied `StandardScaler` to normalise all 9 clustering features to zero mean and unit variance
-- Ensures no single feature dominates due to numeric range differences
+| Cluster | Size | Attrition | Centroid Profile |
+|---------|------|-----------|------------------|
+| **Fast-Track Performers** | 645 (43.9%) | 11.2% | Avg tenure 6.3 yrs, very low promo gap (`0.102`) |
+| **Promotion-Stalled Employees** | 276 (18.8%) | 18.8% | Avg 4.8 yrs since promo (`gap=0.653`, `stagnation=0.644`) |
+| **Early-Career Explorers** | 214 (14.6%) | **33.2%** | New hires (`0.9 yrs` tenure), high onboarding training (`1.813`) |
+| **High-Risk Stagnation Profiles** | 186 (12.7%) | 14.5% | 100% top Performance Rating (`4.0`), elevated stagnation (`0.576`) |
+| **Stable Long-Term Contributors** | 149 (10.1%) | 10.1% | Senior veterans (`20.0 yrs` tenure, Level `4.0`, `$14,875` avg income) |
 
-### Step 4 — K-Means Clustering
-- **Algorithm:** K-Means (`sklearn.cluster.KMeans`)
-- **Optimal K:** 5 — validated by three independent methods:
-  - ✅ Elbow Method (inertia curve inflection point)
-  - ✅ Silhouette Score (highest average coefficient at K=5)
-  - ✅ Hierarchical Clustering / Dendrogram (Ward linkage on 200-sample subset)
+### 3. Promotion Gap Scoring & Retention Flags
+- **High Risk (`259`):** `promotion_gap_ratio >= 0.5` AND `role_stagnation_index >= 0.5`
+- **Medium Risk:** `promotion_gap_ratio >= 0.3` OR `role_stagnation_index >= 0.3`
+- **Retention Opportunity (`172`):** `Attrition == "No"` AND `JobSatisfaction >= 2` AND `promotion_gap_score == "High"`
 
-### Step 5 — Cluster Labeling
-
-| Cluster | Size | Attrition | Profile |
-|---------|------|-----------|---------|
-| Fast-Track Performers | 645 (43.9%) | 11.2% | Low gap, strong progression — company stars |
-| Early-Career Explorers | 276 (18.8%) | 18.8% | New employees, still calibrating |
-| Stable Long-Term Contributors | 214 (14.6%) | **33.2%** | Long tenure, minimal growth — critical risk |
-| High-Risk Stagnation Profiles | 186 (12.7%) | 14.5% | High stagnation + low training |
-| Promotion-Stalled Employees | 149 (10.1%) | 10.1% | Promotion specifically delayed |
-
-### Step 6 — Promotion Gap Scoring
-
-```python
-# High: both metrics above 0.5
-# Medium: either metric above 0.3
-# Low: neither condition met
-conditions = [
-    (df['promotion_gap_ratio'] >= 0.5) & (df['role_stagnation_index'] >= 0.5),
-    (df['promotion_gap_ratio'] >= 0.3) | (df['role_stagnation_index'] >= 0.3),
-]
-df['promotion_gap_score'] = np.select(conditions, ['High', 'Medium'], default='Low')
-```
-
-### Step 7 — Retention Opportunity Identification
-
-```python
-# Employees who: are still retained + still engaged + career-stagnant
-df['retention_opportunity'] = (
-    (df['Attrition'] == 'No') &           # Still at company
-    (df['JobSatisfaction'] >= 2) &         # Still engaged
-    (df['promotion_gap_score'] == 'High')  # But career stagnant
-).astype(int)
-# Result: 172 employees identified
-```
+### 4. Supervised Attrition Risk Prediction
+Trained a class-balanced `RandomForestClassifier` (`n_estimators=200`, `max_depth=10`) across **26 features** (raw HR metrics + 4 career health ratios + encoded categoricals):
+- **5-Fold Stratified CV ROC-AUC:** `0.798 ± 0.023`
+- **Test Accuracy:** `83.3%` · **Test ROC-AUC:** `0.773`
 
 ---
 
-## 💻 Tech Stack
+## Dashboard Pages & Side Features
 
-| Technology | Version | Purpose |
-|-----------|---------|---------|
-| Python | 3.10+ | Core language |
-| pandas | ≥ 2.0 | Data manipulation |
-| numpy | ≥ 1.24 | Numerical operations |
-| scikit-learn | ≥ 1.3 | ML pipeline (KMeans, StandardScaler, PCA) |
-| scipy | latest | Hierarchical clustering, Dendrogram |
-| plotly | ≥ 5.18 | Interactive dashboard charts |
-| streamlit | ≥ 1.32 | Multi-page web application |
-| joblib | ≥ 1.3 | Model serialisation (.pkl) |
-| statsmodels | ≥ 0.14 | OLS regression trendlines |
-| matplotlib + seaborn | latest | Static EDA charts |
+Every page shares a custom **PAN Navy & Cyber Orange** sidebar featuring the brand SVG shield logo, quick-icon module strip, **6 global workforce filters** (Department, Career Cluster, Promotion Risk, Job Level, Overtime, Attrition Status) with one-click reset, a **Live Cohort Pulse** widget, **Active ML Engine** status card, and **Filtered Cohort CSV Export**.
+
+| Page | Module Highlights |
+|------|-------------------|
+| **Executive Overview** (`app/main.py`) | 10 KPIs, Donuts, Cluster × Dept Sunburst, Risk Scorecard, **Problem Statement & ML Pipeline** tab, **Retention ROI Savings Simulator** tab |
+| **1 · Cluster Analysis** | Expandable cluster KPIs, Radar chart, **PCA 2D Projection**, Box plots, Centroid-verified definitions |
+| **2 · Promotion Gap Monitor** | Dept & Role stacked bars, Dept × Level heatmaps, Violin plot, **High-Risk Register** with ML risk % |
+| **3 · Retention Panel** | Retention Funnel, ML risk breakdown, Training gap analysis, **Customizable Action Priority Matrix** |
+| **4 · Managerial Insights** | Manager continuity ±1σ, Income equity OLS trends, Overtime × WLB curves, Pearson Correlation Heatmap |
+| **5 · ML Prediction** | **Live Single-Employee Predictor**, **What-If Intervention Simulator**, ROC/CM Diagnostics, Top 15 Feature Importances, **Retained High-Risk Watchlist** |
 
 ---
 
-## 🚀 How to Run
+## How to Run
 
-### Prerequisites
+### 1. Install Dependencies
 ```bash
 pip install -r requirements.txt
 ```
 
-### Step 1 — Generate All Processed Data
+### 2. Run the Unified 5-Stage ML Pipeline
 ```bash
 python run_pipeline.py
 ```
-This single command executes the complete ML pipeline in ~15 seconds:
-- Loads raw CSV
-- Engineers 4 career health features
-- Fits K-Means (K=5), StandardScaler, PCA
-- Scores all employees (High/Medium/Low)
-- Flags 172 retention opportunities
-- Saves 3 CSV files + 3 model files
 
-### Step 2 — Launch the Dashboard
+### 3. Launch the Dashboard
 ```bash
 python -m streamlit run app/main.py --server.port 8501
 ```
+Open `http://localhost:8501` in your browser.
 
-### Step 3 — Open in Browser
+### 4. Run Automated Tests
+```bash
+python -m pytest -v
 ```
-http://localhost:8501
-```
 
 ---
 
-## 📱 Dashboard Pages
-
-| Page | URL | What It Shows |
-|------|-----|---------------|
-| Executive Overview | `/` | 10 KPIs, attrition donuts, cluster sunburst, risk scorecard |
-| Cluster Analysis | `/Cluster_Analysis` | Radar chart, box plots, 2D scatter, cluster definitions |
-| Promotion Gap Monitor | `/Promotion_Gap_Monitor` | Heatmaps, violin plots, high-risk employee register |
-| Retention Panel | `/Retention_Panel` | Funnel chart, priority matrix, suggested actions |
-| Managerial Insights | `/Managerial_Insights` | Manager stability, income equity, correlation heatmap |
-
----
-
-## 📈 KPIs Tracked
-
-The dashboard tracks **30+ KPIs** across 5 pages including:
-- Attrition rate & count by department and cluster
-- Promotion gap ratio & role stagnation index distribution
-- Retention opportunity count and priority score
-- Manager stability by cluster and department
-- Income equity analysis across job levels
-- Training need distribution across departments
-- Work-life balance and satisfaction correlation
-
----
-
-## 📂 Dataset
-
-**Source:** [IBM HR Analytics Employee Attrition & Performance](https://www.kaggle.com/datasets/pavansubhasht/ibm-hr-analytics-attrition-dataset)
-
-| Property | Value |
-|----------|-------|
-| Records | 1,470 employees |
-| Features | 35 columns |
-| Missing Values | 0 |
-| Attrition Rate | 16.1% |
-| Departments | 3 (Human Resources, Research & Development, Sales) |
-| Job Roles | 9 unique roles |
-
----
-
-## 🎯 Business Recommendations
-
-Based on project findings, we recommend the following HR interventions:
-
-1. **Immediate Promotion Reviews** — For the 259 High-gap employees, initiate structured promotion review cycles within 30 days
-2. **Targeted Training Programs** — Enroll 341 employees identified as training-deficient in structured upskilling programs
-3. **Role Rotation Policy** — Introduce a mandatory role-change review for employees with 4+ years in the same designation
-4. **Manager Continuity Program** — Reduce manager turnover for employees flagged with low manager stability scores
-5. **Sales Department Priority** — Launch a dedicated retention programme for Sales, which has the highest attrition rate at 20.6%
-
----
-
-## 👨‍💻 Author
+## Author & Attribution
 
 **Rishi Prajapati**  
-Data Science Intern · Unified Mentor  
-Organisation: Palo Alto Networks  
-Year: 2026
-
----
-
-## 📄 License
-
-This project was developed as part of the Unified Mentor Data Science Internship Programme.  
-Dataset: IBM HR Analytics (Public Domain — Kaggle).
-
----
-
-<div align="center">
-<sub>Career Progression & Promotion Gap Analysis · Palo Alto Networks · Unified Mentor · Rishi Prajapati · 2026</sub>
-</div>
+Data Science Intern · Unified Mentor Internship  
+Organisation: Palo Alto Networks · 2026  
+Dataset: [IBM HR Analytics Employee Attrition & Performance](https://www.kaggle.com/datasets/pavansubhasht/ibm-hr-analytics-attrition-dataset) (Public Domain)

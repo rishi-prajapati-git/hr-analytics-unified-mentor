@@ -191,36 +191,67 @@ tab_sim, tab_perf, tab_watch = st.tabs(
 with tab_sim:
     section("Employee Profile Inputs", icon_name="managerial")
 
+    PRESETS = {
+        "Promotion-Stalled Sales Rep": {
+            "age": 32, "dept": "Sales", "marital": "Single", "travel": "Travel_Frequently",
+            "ot": "Yes", "dist": 18, "lvl": 2, "inc": 4200, "hike": 12, "twy": 8,
+            "ncw": 2, "perf": 3, "yac": 6, "yslp": 5, "yicr": 5, "ywcm": 1, "train": 1,
+            "js": 2, "es": 2, "rs": 3, "wlb": 2, "ji": 3,
+        },
+        "Early-Career New Hire (<1 yr)": {
+            "age": 24, "dept": "Research & Development", "marital": "Single", "travel": "Travel_Frequently",
+            "ot": "Yes", "dist": 22, "lvl": 1, "inc": 2400, "hike": 11, "twy": 1,
+            "ncw": 1, "perf": 3, "yac": 0, "yslp": 0, "yicr": 0, "ywcm": 0, "train": 3,
+            "js": 2, "es": 1, "rs": 2, "wlb": 2, "ji": 2,
+        },
+        "Stable Long-Term Contributor": {
+            "age": 46, "dept": "Research & Development", "marital": "Married", "travel": "Travel_Rarely",
+            "ot": "No", "dist": 5, "lvl": 4, "inc": 15200, "hike": 16, "twy": 22,
+            "ncw": 1, "perf": 4, "yac": 19, "yslp": 2, "yicr": 8, "ywcm": 8, "train": 3,
+            "js": 4, "es": 4, "rs": 4, "wlb": 3, "ji": 4,
+        },
+    }
+    preset_choice = st.radio(
+        "Quick Scenario Preset",
+        list(PRESETS.keys()),
+        horizontal=True,
+    )
+    p = PRESETS[preset_choice]
+
+    dept_list = sorted(df["Department"].unique().tolist())
+    mar_list = sorted(df["MaritalStatus"].unique().tolist())
+    trv_list = sorted(df["BusinessTravel"].unique().tolist())
+
     c_a, c_b, c_c, c_d = st.columns(4)
     with c_a:
-        age = st.slider("Age", 18, 60, 32)
-        dept = st.selectbox("Department", sorted(df["Department"].unique().tolist()))
-        marital = st.selectbox("Marital Status", sorted(df["MaritalStatus"].unique().tolist()))
-        travel = st.selectbox("Business Travel", sorted(df["BusinessTravel"].unique().tolist()))
-        overtime = st.selectbox("OverTime", ["Yes", "No"])
-        dist = st.slider("Distance From Home (km)", 1, 29, 10)
+        age = st.slider("Age", 18, 60, p["age"])
+        dept = st.selectbox("Department", dept_list, index=dept_list.index(p["dept"]) if p["dept"] in dept_list else 0)
+        marital = st.selectbox("Marital Status", mar_list, index=mar_list.index(p["marital"]) if p["marital"] in mar_list else 0)
+        travel = st.selectbox("Business Travel", trv_list, index=trv_list.index(p["travel"]) if p["travel"] in trv_list else 0)
+        overtime = st.selectbox("OverTime", ["Yes", "No"], index=0 if p["ot"] == "Yes" else 1)
+        dist = st.slider("Distance From Home (km)", 1, 29, p["dist"])
 
     with c_b:
-        job_level = st.selectbox("Job Level", [1, 2, 3, 4, 5], index=1)
-        income = st.number_input("Monthly Income ($)", min_value=1000, max_value=25000, value=4800, step=250)
-        hike = st.slider("Last Salary Hike (%)", 11, 25, 13)
-        total_work = st.slider("Total Working Years", 0, 40, 8)
-        num_comp = st.slider("Num Companies Worked", 0, 9, 2)
-        perf = st.selectbox("Performance Rating", [3, 4], index=0)
+        job_level = st.selectbox("Job Level", [1, 2, 3, 4, 5], index=p["lvl"] - 1)
+        income = st.number_input("Monthly Income ($)", min_value=1000, max_value=25000, value=p["inc"], step=250)
+        hike = st.slider("Last Salary Hike (%)", 11, 25, p["hike"])
+        total_work = st.slider("Total Working Years", 0, 40, p["twy"])
+        num_comp = st.slider("Num Companies Worked", 0, 9, p["ncw"])
+        perf = st.selectbox("Performance Rating", [3, 4], index=0 if p["perf"] == 3 else 1)
 
     with c_c:
-        yac = st.slider("Years at Company", 0, 40, 6)
-        yslp = st.slider("Years Since Last Promotion", 0, 15, 5)
-        yicr = st.slider("Years in Current Role", 0, 18, 5)
-        ywcm = st.slider("Years With Current Manager", 0, 17, 1)
-        train = st.slider("Training Times Last Year", 0, 6, 1)
+        yac = st.slider("Years at Company", 0, 40, p["yac"])
+        yslp = st.slider("Years Since Last Promotion", 0, 15, p["yslp"])
+        yicr = st.slider("Years in Current Role", 0, 18, p["yicr"])
+        ywcm = st.slider("Years With Current Manager", 0, 17, p["ywcm"])
+        train = st.slider("Training Times Last Year", 0, 6, p["train"])
 
     with c_d:
-        job_sat = st.slider("Job Satisfaction (1–4)", 1, 4, 2)
-        env_sat = st.slider("Environment Satisfaction (1–4)", 1, 4, 2)
-        rel_sat = st.slider("Relationship Satisfaction (1–4)", 1, 4, 3)
-        wlb = st.slider("Work-Life Balance (1–4)", 1, 4, 2)
-        job_inv = st.slider("Job Involvement (1–4)", 1, 4, 3)
+        job_sat = st.slider("Job Satisfaction (1–4)", 1, 4, p["js"])
+        env_sat = st.slider("Environment Satisfaction (1–4)", 1, 4, p["es"])
+        rel_sat = st.slider("Relationship Satisfaction (1–4)", 1, 4, p["rs"])
+        wlb = st.slider("Work-Life Balance (1–4)", 1, 4, p["wlb"])
+        job_inv = st.slider("Job Involvement (1–4)", 1, 4, p["ji"])
 
     emp_inputs = {
         "Age": age,

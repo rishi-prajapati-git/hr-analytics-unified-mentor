@@ -60,6 +60,9 @@ This platform answers **"WHY employees eventually disengage"** — uncovering pr
 ```
 hr-analytics-unified-mentor/
 │
+├── .streamlit/
+│   └── config.toml                                  # PAN Navy & Cyber Orange Streamlit theme
+│
 ├── assets/
 │   ├── pan_hr_logo.svg                              # Brand shield vector logo
 │   ├── pan_hr_logo_compact.svg                      # Compact emblem
